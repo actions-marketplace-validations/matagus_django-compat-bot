@@ -1,0 +1,31 @@
+# Per-repo compat-bot configuration. Copy to the library root as compat.toml.
+repo = "matagus/django-generic-links"
+module = "generic_links"
+version_file = "generic_links/__init__.py"
+ci_workflow = ".github/workflows/ci.yml"
+
+[docs]
+readme = "README.md"
+index = "docs/index.md"
+contributing = "CONTRIBUTING.md"
+
+[gate]
+test = "hatch run test-matrix:test"
+typecheck = "hatch run typecheck"
+precommit = "pre-commit run --all-files"
+coverage_floor = 90.0
+# django-planet: add DB jobs, e.g.
+# extra = ["bash scripts/ci-databases.sh"]
+
+[policy]
+dry_run = true            # pilot default; flip to false for PR-only, then enable auto-merge
+auto_merge_minors = false # phase 2+
+max_repair_attempts = 3
+repair_timeout_minutes = 20
+allowed_files = [
+    "pyproject.toml",
+    ".github/workflows/ci.yml",
+    "README.md",
+    "docs/index.md",
+    "CONTRIBUTING.md",
+]

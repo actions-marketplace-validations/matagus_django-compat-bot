@@ -1,0 +1,37 @@
+# Optional release hook (plan §6): when an auto-merged compat minor lands on
+# main, tag vX.Y.Z so the repo's existing release.yml -> publish.yml chain
+# fires. Majors keep manual tag/approval. Enable per-repo via vars.AUTO_TAG_MINORS.
+name: Compat tag
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+jobs:
+  tag:
+    if: >-
+      github.event.pull_request.merged == true &&
+      startsWith(github.event.pull_request.head.ref, 'auto/') &&
+      contains(github.event.pull_request.labels.*.name, 'compat') &&
+      !contains(github.event.pull_request.labels.*.name, 'breaking') &&
+      !contains(github.event.pull_request.labels.*.name, 'agent-assisted') &&
+      vars.AUTO_TAG_MINORS == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          token: ${{ secrets.BOT_TOKEN }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Tag merged minor
+        run: |
+          python -m pip install --upgrade hatch
+          VERSION=$(hatch version)
+          if git rev-parse "v$VERSION" >/dev/null 2>&1; then
+            echo "tag v$VERSION already exists; skipping"
+            exit 0
+          fi
+          git tag "v$VERSION"
+          git push origin "v$VERSION"
