@@ -40,8 +40,10 @@ tests/                 golden-file unit tests for the editors + detect core
      pull-requests:write, workflows:write**. The default `GITHUB_TOKEN` cannot
      push workflow-file edits, trigger CI on bot PRs, or enable auto-merge.
    - `QWEN_CLOUD_API_KEY` — for the repair fallback only.
-4. Run via `workflow_dispatch` with `dry_run=true` (pilot default), inspect the
-   plan/diff in the logs, then flip `policy.dry_run=false` for PR-only mode.
+4. Run via `workflow_dispatch` and inspect the plan/diff in the logs. Mode is
+   controlled by `policy.dry_run` in `compat.toml` (pilot default `true`); the
+   dispatch input can *force* a dry-run audit but never enables PRs beyond
+   policy. Flip `policy.dry_run=false` for PR-only mode.
 5. Phase 2+: set `policy.auto_merge_minors=true` once you trust the golden
    tests + gate on that repo.
 6. Optional: copy `templates/compat-tag.yml` to `.github/workflows/` and set

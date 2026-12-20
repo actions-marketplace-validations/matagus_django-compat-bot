@@ -25,9 +25,11 @@ on:
         type: string
         default: compat.toml
       dry_run:
-        description: Compute + print changes without opening a PR (pilot default)
+        description: >-
+          Force dry-run (no PR). When false (default), the repo's compat.toml
+          policy.dry_run decides; callers can force true for ad-hoc audits.
         type: boolean
-        default: true
+        default: false
       bot_ref:
         description: Ref of django-compat-bot to install the pipeline from
         type: string
@@ -77,6 +79,18 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ".compat/" hatch pre-commit
 
+      # Effective dry-run = caller force OR repo policy (compat.toml).
+      - name: Resolve dry-run mode
+        id: mode
+        run: |
+          POLICY=$(python -c 'import tomllib;print(str(tomllib.load(open("${{ inputs.config }}","rb")).get("policy",{}).get("dry_run",True)).lower())')
+          if [ "${{ inputs.dry_run }}" = "true" ] || [ "$POLICY" = "true" ]; then
+            echo "dry_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dry_run=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "effective dry_run: $(grep dry_run "$GITHUB_OUTPUT" | tail -1)"
+
       # ---- 1 · Detect (no AI) -------------------------------------------
       - name: Detect changes
         id: detect
@@ -92,14 +106,14 @@ jobs:
         if: steps.detect.outputs.empty == 'False'
         run: |
           FLAGS=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
+          if [ "${{ steps.mode.outputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
           compat-bot edit --config "${{ inputs.config }}" --plan plan.json $FLAGS > edit.json
           cat edit.json
           echo "changed=$(python -c 'import json;print(",".join(json.load(open("edit.json"))["changed"]))')" >> "$GITHUB_OUTPUT"
 
       # Dry-run audit: apply edits in a scratch copy and print the would-be diff.
       - name: Show diff (dry-run audit)
-        if: steps.detect.outputs.empty == 'False' && inputs.dry_run
+        if: steps.detect.outputs.empty == 'False' && steps.mode.outputs.dry_run == 'true'
         run: |
           TMP=$(mktemp -d)
           for f in pyproject.toml .github/workflows/ci.yml README.md docs/index.md CONTRIBUTING.md "${{ inputs.config }}"; do
@@ -115,7 +129,7 @@ jobs:
       # ---- 3 · Gate (tests are the source of truth) ----------------------
       - name: Gate
         id: gate
-        if: steps.detect.outputs.empty == 'False' && !inputs.dry_run
+        if: steps.detect.outputs.empty == 'False' && steps.mode.outputs.dry_run != 'true'
         continue-on-error: true
         run: |
           compat-bot gate --config "${{ inputs.config }}" > gate.json
@@ -229,12 +243,12 @@ jobs:
 
       - name: Final gate
         id: finalgate
-        if: steps.detect.outputs.empty == 'False' && !inputs.dry_run
+        if: steps.detect.outputs.empty == 'False' && steps.mode.outputs.dry_run != 'true'
         continue-on-error: true
         run: compat-bot gate --config "${{ inputs.config }}" > gate.json
 
       - name: Upload repair session artifacts
-        if: always() && !inputs.dry_run
+        if: always() && steps.mode.outputs.dry_run != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: compat-repair-sessions
@@ -261,7 +275,7 @@ jobs:
           GATE_FLAG=""
           if [ -f gate.json ]; then GATE_FLAG="--gate-report gate.json"; fi
           DRY_FLAG=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY_FLAG="--dry-run"; fi
+          if [ "${{ steps.mode.outputs.dry_run }}" = "true" ]; then DRY_FLAG="--dry-run"; fi
           compat-bot pr-body --config "${{ inputs.config }}" --plan plan.json \
             $GATE_FLAG --changed "${{ steps.edit.outputs.changed }}" \
             $AGENT_FLAGS $DRY_FLAG \

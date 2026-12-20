@@ -1,6 +1,8 @@
 # Caller workflow — copy to each library as .github/workflows/compat.yml
 # Requires repo secrets: BOT_TOKEN (contents+pull-requests+workflows write),
 # QWEN_CLOUD_API_KEY (repair fallback only).
+# Mode comes from compat.toml policy.dry_run; the dispatch input can force a
+# dry-run audit but never enables PRs beyond what policy allows.
 name: Compat
 on:
   schedule:
@@ -8,13 +10,13 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Dry-run (no PR)
+        description: Force dry-run (no PR), overriding compat.toml
         type: boolean
-        default: true
+        default: false
 jobs:
   update:
     uses: matagus/django-compat-bot/.github/workflows/compat-update.yml@v1
     with:
       config: compat.toml
-      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || true }}
+      dry_run: ${{ inputs.dry_run || false }}
     secrets: inherit
