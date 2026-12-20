@@ -43,6 +43,8 @@ dev = [
 compat-bot = "compat_bot.cli:main"
 
 [project.urls]
+Homepage = "https://matagus.github.io/django-compat-bot/"
+Documentation = "https://matagus.github.io/django-compat-bot/"
 Repository = "https://github.com/matagus/django-compat-bot"
 Issues = "https://github.com/matagus/django-compat-bot/issues"
 
