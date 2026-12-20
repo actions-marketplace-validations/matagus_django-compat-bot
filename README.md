@@ -1,5 +1,11 @@
 # django-compat-bot
 
+[![PyPI version](https://img.shields.io/pypi/v/django-compat-bot)](https://pypi.org/project/django-compat-bot/)
+[![Supported Python versions](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/django-compat-bot/)
+[![CI](https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/matagus/django-compat-bot/graph/badge.svg)](https://codecov.io/gh/matagus/django-compat-bot)
+[![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
+
 Automated Django/Python version maintenance for hatch-based Django libraries.
 **Hybrid pipeline:** deterministic detect + config edit with real parsers;
 tests gate everything; an LLM (pi + Qwen Cloud) is invoked **only** as a
