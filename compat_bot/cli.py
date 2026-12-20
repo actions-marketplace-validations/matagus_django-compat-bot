@@ -139,12 +139,29 @@ def _pr_body(args: argparse.Namespace) -> int:
     plan = _plan_from_json(Path(args.plan))
     gate = None
     if args.gate_report:
-        from .gate import CommandResult, GateReport
+        from .gate import CommandResult, GateReport, gate_commands
 
         raw = json.loads(Path(args.gate_report).read_text(encoding="utf-8"))
+        failed = set(raw.get("failed", []))
+        # `compat-bot gate` emits green/failed/logs_tail; reconstruct per-command
+        # results from the configured command list (fail-fast: everything after
+        # the first failure did not run).
+        cmds = gate_commands(config)
+        results = []
+        hit_failure = False
+        for cmd in cmds:
+            if hit_failure:
+                break
+            if cmd in failed:
+                results.append(CommandResult(command=cmd, exit_code=1, output=raw.get("logs_tail", "")))
+                hit_failure = True
+            else:
+                results.append(CommandResult(command=cmd, exit_code=0, output=""))
+        if not results and raw.get("green"):
+            # No per-command detail available; synthesize a single green result.
+            results = [CommandResult(command="gate", exit_code=0, output="")]
         gate = GateReport(
-            results=[CommandResult(command=c, exit_code=0, output="") for c in raw.get("passed", [])]
-            + [CommandResult(command=c, exit_code=1, output=raw.get("logs_tail", "")) for c in raw.get("failed", [])],
+            results=results,
             coverage=raw.get("coverage"),
             coverage_floor=config.gate.coverage_floor,
         )

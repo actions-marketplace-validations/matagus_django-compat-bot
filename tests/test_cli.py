@@ -120,9 +120,7 @@ class TestCli:
             "drops_python": [],
         }
         (repo / "plan.json").write_text(json.dumps(plan))
-        (repo / "gate.json").write_text(
-            json.dumps({"green": True, "failed": [], "passed": ["tests"], "coverage": 95.0})
-        )
+        (repo / "gate.json").write_text(json.dumps({"green": True, "failed": [], "coverage": 95.0}))
         rc = main(
             [
                 "pr-body",
@@ -141,6 +139,38 @@ class TestCli:
         assert out["kind"] == "auto-merge"
         assert out["should_open_pr"] is True
         assert "Add Django 6.2" in out["body"]
+        assert "✅ `hatch run test-matrix:test`" in out["body"]
+        assert "Coverage: 95.0%" in out["body"]
+
+    def test_pr_body_red_shows_failed_command(self, repo, capsys):
+        plan = {
+            "adds_django": [{"version": "6.2", "pythons": ["3.12"]}],
+            "adds_python": [],
+            "drops_django": [],
+            "drops_python": [],
+        }
+        (repo / "plan.json").write_text(json.dumps(plan))
+        (repo / "gate.json").write_text(
+            json.dumps({"green": False, "failed": ["hatch run test-matrix:test"], "logs_tail": "boom"})
+        )
+        rc = main(
+            [
+                "pr-body",
+                "--repo-dir",
+                str(repo),
+                "--plan",
+                str(repo / "plan.json"),
+                "--gate-report",
+                str(repo / "gate.json"),
+                "--changed",
+                "pyproject.toml",
+            ]
+        )
+        assert rc == 0
+        out = json.loads(capsys.readouterr().out)
+        assert out["kind"] == "needs-human"
+        assert out["draft"] is True
+        assert "❌ `hatch run test-matrix:test`" in out["body"]
 
     def test_detect_uses_injected_source(self, repo, monkeypatch, capsys):
         from compat_bot.detect import Cycle
