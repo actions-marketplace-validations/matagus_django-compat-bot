@@ -1,5 +1,6 @@
 # django-compat-bot
 
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Django%20Compat%20Bot-2ea44f?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/django-compat-bot)
 [![Supported Python versions](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue)](https://github.com/matagus/django-compat-bot/blob/main/pyproject.toml)
 [![CI](https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/matagus/django-compat-bot/graph/badge.svg)](https://codecov.io/gh/matagus/django-compat-bot)
@@ -7,7 +8,7 @@
 
 **Automated Django & Python version compatibility maintenance for your libraries — a GitHub Action with AI-assisted code repair.**
 
-📖 **[Landing page & documentation](https://matagus.github.io/django-compat-bot/)** · [Issues](https://github.com/matagus/django-compat-bot/issues)
+📖 **[Landing page & documentation](https://matagus.github.io/django-compat-bot/)** · [GitHub Marketplace](https://github.com/marketplace/actions/django-compat-bot) · [Issues](https://github.com/matagus/django-compat-bot/issues)
 
 ## What problem does this solve?
 
@@ -41,6 +42,7 @@ plan/diff in the Actions logs. Dry-run is the default pilot policy; flip
 
 ### Use it as a GitHub Action
 
+Listed on the [GitHub Marketplace](https://github.com/marketplace/actions/django-compat-bot).
 Instead of the reusable workflow, you can use the action directly in any job:
 
 ```yaml
