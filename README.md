@@ -1,14 +1,13 @@
 # django-compat-bot
 
-[![PyPI version](https://img.shields.io/pypi/v/django-compat-bot)](https://pypi.org/project/django-compat-bot/)
-[![Supported Python versions](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://pypi.org/project/django-compat-bot/)
+[![Supported Python versions](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://github.com/matagus/django-compat-bot/blob/main/pyproject.toml)
 [![CI](https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/matagus/django-compat-bot/graph/badge.svg)](https://codecov.io/gh/matagus/django-compat-bot)
 [![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
 
 **Automated Django & Python version compatibility maintenance for your libraries — a GitHub Action with AI-assisted code repair.**
 
-📖 **[Landing page & documentation](https://matagus.github.io/django-compat-bot/)** · [PyPI](https://pypi.org/project/django-compat-bot/) · [Issues](https://github.com/matagus/django-compat-bot/issues)
+📖 **[Landing page & documentation](https://matagus.github.io/django-compat-bot/)** · [Issues](https://github.com/matagus/django-compat-bot/issues)
 
 ## What problem does this solve?
 
@@ -103,7 +102,8 @@ The canonical repair recipe fed to pi lives in [`RUNBOOK.md`](RUNBOOK.md).
 
 ## CLI
 
-The pipeline is also a plain Python package (`pip install django-compat-bot`):
+The pipeline is also a plain Python package, installable from git
+(`pip install git+https://github.com/matagus/django-compat-bot.git`):
 
 ```bash
 compat-bot detect --config compat.toml > plan.json     # network: endoflife.date

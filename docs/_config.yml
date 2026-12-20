@@ -22,7 +22,6 @@ social:
   name: Matias Agustin Mendez
   links:
     - https://github.com/matagus
-    - https://pypi.org/project/django-compat-bot/
 
 defaults:
   - scope:

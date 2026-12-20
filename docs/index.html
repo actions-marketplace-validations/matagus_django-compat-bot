@@ -254,7 +254,7 @@ allowed_files = ["pyproject.toml", ".github/workflows/ci.yml", "README.md"]</cod
     <section id="cli">
       <h2>CLI</h2>
       <p>The pipeline is also a plain Python package — run it locally or in any CI:</p>
-      <pre><code>pip install django-compat-bot
+      <pre><code>pip install git+https://github.com/matagus/django-compat-bot.git
 compat-bot detect --config compat.toml &gt; plan.json
 compat-bot edit --config compat.toml --plan plan.json --dry-run
 compat-bot gate --config compat.toml &gt; gate.json
@@ -263,7 +263,6 @@ compat-bot pr-body --config compat.toml --plan plan.json --gate-report gate.json
 
     <footer class="site">
       <div class="badge-row">
-        <a href="https://pypi.org/project/django-compat-bot/"><img src="https://img.shields.io/pypi/v/django-compat-bot" alt="PyPI version"></a>
         <a href="https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml"><img src="https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
         <a href="https://github.com/matagus/django-compat-bot/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-BSD--3--Clause-blue" alt="License: BSD-3-Clause"></a>
       </div>
@@ -271,7 +270,6 @@ compat-bot pr-body --config compat.toml --plan plan.json --gate-report gate.json
         <a href="https://github.com/matagus/django-compat-bot">GitHub</a>
         <a href="https://github.com/matagus/django-compat-bot/blob/main/RUNBOOK.md">Repair runbook</a>
         <a href="https://github.com/matagus/django-compat-bot/issues">Issues</a>
-        <a href="https://pypi.org/project/django-compat-bot/">PyPI</a>
       </p>
       <p>BSD-3-Clause © 2026 Matias Agustin Mendez · Built for the Django community.</p>
     </footer>
