@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C4B33"/>
+      <stop offset="1" stop-color="#093624"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g transform="translate(80,72)">
+    <rect width="72" height="72" rx="16" fill="#44B78B" opacity="0.18"/>
+    <path d="M 52 22 A 20 20 0 1 0 56 36" fill="none" stroke="#44B78B" stroke-width="6" stroke-linecap="round" transform="translate(0,0) scale(0.82) translate(8,8)"/>
+    <polyline points="26,38 33,45 47,29" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="176" y="122" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="bold" fill="#9FD6C0">django-compat-bot</text>
+  <text x="80" y="248" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="bold" fill="#ffffff">Keep your Django libraries</text>
+  <text x="80" y="328" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="bold" fill="#ffffff">compatible — automatically</text>
+  <text x="80" y="398" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#9FD6C0">Automated Django &amp; Python version maintenance for GitHub Actions</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#ffffff">
+    <rect x="80" y="448" width="150" height="52" rx="26" fill="#44B78B" opacity="0.22"/>
+    <text x="155" y="482" text-anchor="middle">detect</text>
+    <text x="248" y="482" fill="#44B78B">→</text>
+    <rect x="280" y="448" width="120" height="52" rx="26" fill="#44B78B" opacity="0.22"/>
+    <text x="340" y="482" text-anchor="middle">edit</text>
+    <text x="418" y="482" fill="#44B78B">→</text>
+    <rect x="450" y="448" width="120" height="52" rx="26" fill="#44B78B" opacity="0.22"/>
+    <text x="510" y="482" text-anchor="middle">gate</text>
+    <text x="588" y="482" fill="#44B78B">→</text>
+    <rect x="620" y="448" width="150" height="52" rx="26" fill="#44B78B" opacity="0.22"/>
+    <text x="695" y="482" text-anchor="middle">repair*</text>
+    <text x="788" y="482" fill="#44B78B">→</text>
+    <rect x="820" y="448" width="110" height="52" rx="26" fill="#44B78B" opacity="0.22"/>
+    <text x="875" y="482" text-anchor="middle">PR</text>
+  </g>
+  <text x="80" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#7FBF9F">*AI code repair (pi coding agent) only when tests fail · test-gated pull requests</text>
+  <text x="80" y="600" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#7FBF9F">github.com/matagus/django-compat-bot</text>
+</svg>

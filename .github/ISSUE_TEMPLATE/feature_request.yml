@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an improvement to the pipeline, policy, or developer experience
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the maintenance pain point or missing capability.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should the bot do? Include config/CLI/workflow examples if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - detect (support windows / sources)
+        - edit (config editors)
+        - gate (tests / coverage)
+        - repair (pi fallback)
+        - PR / merge policy
+        - action / reusable workflow
+        - documentation / landing page
+        - other
+    validations:
+      required: true
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Safety model
+      options:
+        - label: This proposal keeps tests as the source of truth and human review for majors/agent-touched changes.
+          required: true

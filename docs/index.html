@@ -1,0 +1,294 @@
+---
+title: "Automated Django & Python compatibility maintenance"
+description: "A GitHub Action that keeps your Django libraries compatible with new Django and Python releases: deterministic config updates, test-gated pull requests, and AI code repair only when tests fail."
+image: /assets/og-image.png
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <style>
+    :root {
+      --green-900: #0C4B33;
+      --green-700: #14664a;
+      --green-500: #44B78B;
+      --green-100: #e7f5ef;
+      --ink: #1c2b26;
+      --muted: #5b6f67;
+      --bg: #fbfdfc;
+      --card: #ffffff;
+      --border: #dcebe4;
+      --code-bg: #0e2a20;
+      --code-ink: #d9efe5;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--green-700); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header.site {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--green-900); text-decoration: none; font-size: 1.05rem; }
+    .brand img { width: 30px; height: 30px; border-radius: 7px; }
+    nav.site a { margin-left: 18px; text-decoration: none; font-size: .95rem; }
+    nav.site a:hover { text-decoration: underline; }
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height: 1.15; margin: 0 0 16px; color: var(--green-900); }
+    .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 700px; margin: 0 auto 28px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 8px; text-decoration: none;
+      font-weight: 600; font-size: .98rem; border: 1px solid var(--green-900);
+    }
+    .btn.primary { background: var(--green-900); color: #fff; }
+    .btn.primary:hover { background: var(--green-700); }
+    .btn.secondary { color: var(--green-900); background: transparent; }
+    .btn.secondary:hover { background: var(--green-100); }
+    section { padding: 34px 0; }
+    h2 { color: var(--green-900); font-size: 1.5rem; margin: 0 0 14px; }
+    h3 { margin: 22px 0 8px; font-size: 1.08rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .grid { display: grid; gap: 16px; }
+    .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 6px; }
+    .step {
+      background: var(--green-100); color: var(--green-900); font-weight: 600;
+      padding: 8px 16px; border-radius: 999px; font-size: .95rem; white-space: nowrap;
+    }
+    .arrow { color: var(--green-500); font-weight: 700; }
+    .note { color: var(--muted); font-size: .92rem; }
+    pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 16px 18px;
+      border-radius: var(--radius); overflow-x: auto; font-size: .88rem; line-height: 1.55;
+      position: relative;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    p code, li code, td code {
+      background: var(--green-100); color: var(--green-900); padding: 1px 6px;
+      border-radius: 5px; font-size: .88em;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px; font-size: .75rem; padding: 4px 10px;
+      background: rgba(255,255,255,.12); color: var(--code-ink); border: 1px solid rgba(255,255,255,.25);
+      border-radius: 6px; cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,.22); }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--green-900); }
+    ol.steps > li { margin-bottom: 14px; }
+    footer.site {
+      border-top: 1px solid var(--border); margin-top: 30px; padding: 26px 0 40px;
+      color: var(--muted); font-size: .92rem;
+    }
+    footer.site a { margin-right: 16px; }
+    .badge-row img { height: 20px; margin: 0 4px 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="">django-compat-bot</a>
+      <nav class="site">
+        <a href="#quick-start">Quick start</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#configuration">Configuration</a>
+        <a href="https://github.com/matagus/django-compat-bot">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>Keep your Django libraries compatible — automatically</h1>
+      <p class="lead">
+        django-compat-bot is a <strong>GitHub Action</strong> that tracks new Django and Python
+        releases, updates your package configuration, and opens <strong>test-gated pull requests</strong>.
+        An AI coding agent (<a href="https://pi.dev">pi</a>) repairs code <em>only</em> when tests fail —
+        everything else is deterministic.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#quick-start">Get started</a>
+        <a class="btn secondary" href="https://github.com/matagus/django-compat-bot">View on GitHub</a>
+      </div>
+    </div>
+
+    <section id="why">
+      <h2>The problem it solves</h2>
+      <div class="card">
+        <p>
+          Every Django and Python release forces maintainers through the same chore: bump
+          classifiers, extend CI matrices, raise version floors, fix what breaks, repeat —
+          for <em>every library you maintain</em>. It is tedious, easy to forget, and stale
+          compatibility metadata quietly costs you users and contributors.
+        </p>
+        <p>
+          django-compat-bot automates the mechanical parts with real parsers (no <code>sed</code>),
+          lets your test suite decide what is safe, and brings in AI assistance only where
+          human-like judgment is actually needed: fixing code when the gate goes red.
+        </p>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2>How it works</h2>
+      <div class="pipeline">
+        <span class="step">1 · Detect</span><span class="arrow">→</span>
+        <span class="step">2 · Edit config</span><span class="arrow">→</span>
+        <span class="step">3 · Gate (tests)</span><span class="arrow">→</span>
+        <span class="step">4 · Repair (only on red)</span><span class="arrow">→</span>
+        <span class="step">5 · Pull request</span>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Deterministic core</h3>
+          <p class="note">
+            Support windows come from <code>endoflife.date</code> plus a cached official
+            Django↔Python table. Edits use <code>tomlkit</code> and <code>ruamel.yaml</code>,
+            so formatting and comments survive. No AI is involved in detect or edit.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Tests are the source of truth</h3>
+          <p class="note">
+            Your gate commands (tests, typecheck, pre-commit, coverage floor) decide whether
+            a change is safe. Config-only minors with a green gate can auto-merge; anything
+            else gets human review.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Bounded AI repair</h3>
+          <p class="note">
+            Only when the gate fails, the pi coding agent gets up to 3 attempts to fix code
+            minimally, re-running the gate after each. Failure logs are treated as untrusted
+            input; the tool allowlist is enforced.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Human review where it matters</h3>
+          <p class="note">
+            Majors, EOL drops, and any agent-touched change open a ready PR for review.
+            Still red after 3 attempts? A draft PR with logs and session artifacts,
+            labeled <code>needs-human</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-start">
+      <h2>Quick start</h2>
+      <p>Onboard a hatch-based Django library in three steps:</p>
+      <ol class="steps">
+        <li>
+          <strong>Copy the caller workflow and config template</strong> into your repo:
+          <pre><code>mkdir -p .github/workflows
+curl -fsSL https://raw.githubusercontent.com/matagus/django-compat-bot/main/templates/compat.yml -o .github/workflows/compat.yml
+curl -fsSL https://raw.githubusercontent.com/matagus/django-compat-bot/main/templates/compat.toml -o compat.toml</code></pre>
+          Then edit <code>compat.toml</code>: set <code>repo</code>, <code>module</code>,
+          <code>version_file</code>, gate commands and coverage floor.
+        </li>
+        <li>
+          <strong>Add repository secrets</strong>:
+          <pre><code>gh secret set BOT_TOKEN          # contents + pull-requests + workflows write
+gh secret set QWEN_CLOUD_API_KEY # repair fallback only</code></pre>
+        </li>
+        <li>
+          <strong>Run an audit</strong> (dry-run is the default pilot policy):
+          <pre><code>gh workflow run compat.yml</code></pre>
+          Inspect the plan and would-be diff in the logs. Flip
+          <code>policy.dry_run = false</code> in <code>compat.toml</code> when you are ready
+          for real PRs.
+        </li>
+      </ol>
+      <p class="note">
+        Prefer a single step? Use the action directly:
+        <code>uses: matagus/django-compat-bot@v1</code> with
+        <code>github_token</code> and <code>qwen_cloud_api_key</code> inputs —
+        see the <a href="https://github.com/matagus/django-compat-bot#readme">README</a>.
+      </p>
+    </section>
+
+    <section id="configuration">
+      <h2>Configuration</h2>
+      <p>One <code>compat.toml</code> per repository:</p>
+      <pre><code>repo = "you/your-django-library"
+module = "your_library"
+version_file = "your_library/__init__.py"
+ci_workflow = ".github/workflows/ci.yml"
+
+[gate]
+test = "hatch run test-matrix:test"
+typecheck = "hatch run typecheck"
+precommit = "pre-commit run --all-files"
+coverage_floor = 90.0
+
+[policy]
+dry_run = true             # pilot default; false enables PRs
+auto_merge_minors = false  # enable once you trust the gate
+max_repair_attempts = 3
+allowed_files = ["pyproject.toml", ".github/workflows/ci.yml", "README.md"]</code></pre>
+
+      <h3>Merge policy (never violated)</h3>
+      <table>
+        <tr><th>Situation</th><th>Outcome</th></tr>
+        <tr><td>Config-only minor + green gate + allowed diff</td><td>Auto-merge (if enabled)</td></tr>
+        <tr><td>Major / EOL drop (raises floors)</td><td>Ready PR, human review</td></tr>
+        <tr><td>Agent touched anything</td><td>Ready PR labeled <code>agent-assisted</code></td></tr>
+        <tr><td>Still red after ≤3 repair attempts</td><td>Draft PR + <code>needs-human</code> + artifacts</td></tr>
+        <tr><td>Dry-run (pilot default)</td><td>No PR; plan + diff printed</td></tr>
+      </table>
+    </section>
+
+    <section id="cli">
+      <h2>CLI</h2>
+      <p>The pipeline is also a plain Python package — run it locally or in any CI:</p>
+      <pre><code>pip install git+https://github.com/matagus/django-compat-bot.git
+compat-bot detect --config compat.toml &gt; plan.json
+compat-bot edit --config compat.toml --plan plan.json --dry-run
+compat-bot gate --config compat.toml &gt; gate.json
+compat-bot pr-body --config compat.toml --plan plan.json --gate-report gate.json</code></pre>
+    </section>
+
+    <footer class="site">
+      <div class="badge-row">
+        <a href="https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml"><img src="https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+        <a href="https://github.com/matagus/django-compat-bot/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-BSD--3--Clause-blue" alt="License: BSD-3-Clause"></a>
+      </div>
+      <p>
+        <a href="https://github.com/matagus/django-compat-bot">GitHub</a>
+        <a href="https://github.com/matagus/django-compat-bot/blob/main/RUNBOOK.md">Repair runbook</a>
+        <a href="https://github.com/matagus/django-compat-bot/issues">Issues</a>
+      </p>
+      <p>BSD-3-Clause © 2026 Matias Agustin Mendez · Built for the Django community.</p>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var btn = document.createElement("button");
+      btn.className = "copy-btn";
+      btn.type = "button";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", function () {
+        var text = pre.querySelector("code").innerText;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+        });
+      });
+      pre.appendChild(btn);
+    });
+  </script>
+</body>
+</html>

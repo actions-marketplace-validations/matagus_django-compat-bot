@@ -1,0 +1,36 @@
+# Jekyll config for the GitHub Pages landing page (docs/).
+# SEO metadata is emitted by jekyll-seo-tag (OpenGraph + Twitter Card + JSON-LD).
+
+title: django-compat-bot
+tagline: Automated Django & Python compatibility maintenance
+description: >-
+  A GitHub Action that keeps your Django libraries compatible with new Django
+  and Python releases: automated version detection, deterministic config
+  updates, test-gated pull requests, and AI code repair (pi coding agent)
+  only when tests fail. Built for hatch-based Django packages.
+url: https://matagus.github.io
+baseurl: /django-compat-bot
+lang: en_US
+
+author:
+  name: Matias Agustin Mendez
+  url: https://github.com/matagus
+
+logo: /assets/logo.svg
+
+social:
+  name: Matias Agustin Mendez
+  links:
+    - https://github.com/matagus
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-image.png
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown

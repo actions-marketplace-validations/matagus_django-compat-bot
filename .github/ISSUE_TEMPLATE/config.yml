@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation & landing page
+    url: https://matagus.github.io/django-compat-bot/
+    about: Quick start, configuration reference, merge policy, and CLI usage.
+  - name: Repair runbook
+    url: https://github.com/matagus/django-compat-bot/blob/main/RUNBOOK.md
+    about: The canonical recipe the pi repair agent follows on a red gate.
