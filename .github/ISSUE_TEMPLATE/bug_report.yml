@@ -1,0 +1,74 @@
+name: Bug report
+description: Something in the detect → edit → gate → repair → PR pipeline misbehaved
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        For usage questions, please use the [question template](?template=question.yml) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands run, workflow dispatch inputs, and the target repository (if public).
+      placeholder: |
+        1. compat.toml with ...
+        2. Run `compat-bot detect --config compat.toml` / dispatch the Compat workflow
+        3. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: compat-toml
+    attributes:
+      label: compat.toml (redact anything private)
+      render: toml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: >-
+        Gate output, plan.json/edit.json excerpts, or the Actions run URL.
+        Logs may contain secrets — redact tokens before pasting.
+      render: text
+  - type: input
+    id: bot-ref
+    attributes:
+      label: django-compat-bot version / ref
+      placeholder: "v1, main, or commit SHA"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Run mode
+      options:
+        - dry-run audit
+        - PR mode (policy.dry_run = false)
+        - local CLI
+    validations:
+      required: true
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: "3.13.7"
+  - type: input
+    id: django-version
+    attributes:
+      label: Django version of the target library
+      placeholder: "5.2"
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Code of conduct & search
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
