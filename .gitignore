@@ -12,6 +12,9 @@ coverage.json
 htmlcov/
 .venv/
 venv/
+.env
+.env.*
+!.env.example
 plan.json
 gate.json
 edit.json
