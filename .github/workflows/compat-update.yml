@@ -81,7 +81,7 @@ jobs:
           # Pipeline artifacts must never enter the PR diff: keep them out of
           # git's view entirely (local exclude, not a committed .gitignore).
           mkdir -p .compat-run .git/info
-          echo ".compat-run/" >> .git/info/exclude
+          printf '.compat-run/\n.compat/\n' >> .git/info/exclude
 
       # Effective dry-run = caller force OR repo policy (compat.toml).
       - name: Resolve dry-run mode
