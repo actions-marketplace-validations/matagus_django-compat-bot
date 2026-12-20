@@ -1,6 +1,6 @@
 # django-compat-bot
 
-[![Supported Python versions](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://github.com/matagus/django-compat-bot/blob/main/pyproject.toml)
+[![Supported Python versions](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue)](https://github.com/matagus/django-compat-bot/blob/main/pyproject.toml)
 [![CI](https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/matagus/django-compat-bot/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/matagus/django-compat-bot/graph/badge.svg)](https://codecov.io/gh/matagus/django-compat-bot)
 [![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)](LICENSE)
@@ -122,7 +122,7 @@ hatch run lint:check   # ruff
 
 Golden-file tests pin exact editor output against real repo fixtures
 (`tests/fixtures/`), which is what makes the deterministic edits trustworthy.
-CI runs the suite on Python 3.12, 3.13 and 3.14.
+CI runs the suite on Python 3.12, 3.13, 3.14 and 3.15.
 
 ## Detection sources of truth
 
